@@ -26,7 +26,7 @@ footer{font-size:12px;color:var(--muted);margin-top:20px;text-align:center}
 .navcell.skipped{background:#ede9ff;color:#6246a5;border-color:#c4b5ed}.dot.skipped{background:#9477d6}button.navcell{cursor:pointer}.navcell:focus-visible{outline:3px solid #88a9ff;outline-offset:2px}</style>
 </head>
 <body>
-<header><div class="wrap" style="display:flex;align-items:center"><div class="brand"><span class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg></span><span>Kiến trúc máy tính<small>Ôn tập trắc nghiệm</small></span></div><span class="headnote">Ôn tập trắc nghiệm</span></div></header>
+<header><div class="wrap" style="display:flex;align-items:center"><div class="brand"><span class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg></span><span>Kiến trúc máy tính</span></div><span class="headnote">Ôn tập trắc nghiệm</span></div></header>
 <main class="wrap">
 <section id="home">
 <div class="hero"><div class="hero-text"><div class="eyebrow">Luyện thi trắc nghiệm</div><h1>Kiến trúc máy tính</h1><p>Chọn chương hoặc luyện đề tổng hợp với đồng hồ đếm ngược.</p><div class="pills"><span class="pill" id="totalPill"></span><span class="pill">6 chương</span><span class="pill">30 giây / câu</span></div></div>
@@ -81,6 +81,7 @@ function settings(){
  $('shuffle').disabled=mode==='mixed';if(mode==='mixed')$('shuffle').checked=true;
  $('examSizes').innerHTML=[40,50,60,'all'].map(n=>'<button class="exam-size '+(examSize===n?'active':'')+'" aria-pressed="'+(examSize===n)+'" data-size="'+n+'">'+(n==='all'?'Tất cả':n+' câu')+'<small>'+(n==='all'?bank.length+' câu':'Ngẫu nhiên')+'</small></button>').join('');
  $('examSizes').querySelectorAll('button').forEach(b=>b.onclick=()=>{examSize=b.dataset.size==='all'?'all':+b.dataset.size;settings()});
+ $('shuffle').disabled=mode==='mixed';if(mode==='mixed')$('shuffle').checked=true;
  $('shuffle').disabled=mode==='mixed';if(mode==='mixed')$('shuffle').checked=true;
  const n=pool().length,old=$('count').value;
  $('scope').textContent=(mode==='mixed'?'Tổng hợp 6 chương':'Chương '+chapter)+' · '+n+' câu';
